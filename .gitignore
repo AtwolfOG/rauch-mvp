@@ -12,6 +12,32 @@ dist
 dist-ssr
 *.local
 
+# Environment variables — never commit API keys
+.env
+.env.*
+!.env.example
+
+# Explicit overrides for nested service directories
+server/.env
+backend/.env
+
+# Temp audio files
+*.webm
+*.ogg
+*.mp4
+*.wav
+*.bin
+
+# Python virtual environments and cache
+.cache/
+.venv/
+*/.venv/
+venv/
+*/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
