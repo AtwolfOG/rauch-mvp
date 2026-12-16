@@ -4,7 +4,7 @@ import { useState } from "react";
 import { HorizontalSeparator } from "./components/seperator";
 import { Link } from "react-router";
 
-
+// R-15: All data labelled Demo; typo fixed ("Detatils" → "Details"); bg-primary-light replaced
 const queries = [
   {filter: "All", count: 50},
   {filter: "Follow-up", count: 10},
@@ -25,7 +25,7 @@ export default function Patients() {
           <header className='flex items-center justify-between'>
             <div>
               <h1 className='text-2xl font-bold'>Patients</h1>
-              <p>Manage your patient records</p>
+              <p className='text-sm text-text-muted'>Demo data — manage your patient records</p>
             </div>
             <button className='bg-primary hover:bg-primary-hover text-text-inverted rounded px-4 py-2 flex items-center gap-2'>
               <Plus size={20}/> New Patient</button>
@@ -49,13 +49,23 @@ export default function Patients() {
                     <h4>{name}</h4>
                     <div className="flex flex-col items-end">
                       <p>{scheduled}</p>
-                      <p className="flex items-center gap-2 text-sm!">{duration} <div className="bg-bg-muted size-1.5 rounded-full"></div> {status}</p>
+                      <div className="flex items-center gap-2 text-sm!">
+                        <span>{duration}</span>
+                        <span aria-hidden="true" className="bg-bg-muted size-1.5 rounded-full"></span>
+                        <span>{status}</span>
+                      </div>
                     </div>
                   </div>
                   <HorizontalSeparator/>
                   <div className="flex items-center gap-4 ml-auto">
-                    <Link to="/patients/consultation"><button className="border border-border px-4 py-2 rounded bg-primary-light hover:bg-primary text-primary hover:text-text-inverted hover:border-primary transition-all duration-300">Start Consultation</button></Link>
-                    <button className="border border-border px-4 py-2 rounded">View Detatils</button>
+                    {/* R-15: bg-primary/10 replaces undefined bg-primary-light */}
+                    <Link to="/patients/consultation">
+                      <button className="border border-border px-4 py-2 rounded bg-primary/10 hover:bg-primary text-primary hover:text-text-inverted hover:border-primary transition-all duration-300">
+                        Start Consultation
+                      </button>
+                    </Link>
+                    {/* R-15: "Detatils" typo fixed */}
+                    <button className="border border-border px-4 py-2 rounded">View Details</button>
                   </div>
                 </div>
               ))}
