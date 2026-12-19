@@ -18,6 +18,12 @@ Browser (React + Vite, 127.0.0.1:5173)
 
 Core user flow: Dashboard → Patients/Consultation → recording and Results → Clinical Draft. The transcript remains in browser memory for the session and is lost on refresh. `GET /health` is the backend readiness route. `POST /api/transcriptions` is the transcription route; `/api/process-consultation` is the Node clinical-draft route.
 
+## Vercel deployment
+
+`vercel.json` configures three services: the Vite app (`app`), FastAPI transcription API (`backend`), and Express clinical-draft API (`server`). The app is public at `/`; `/api/transcriptions` and `/health` route to `backend`, while `/api/process-consultation` and `/api/health` route to `server`. The browser uses same-origin API paths, so leave `VITE_API_BASE_URL` unset or empty. No service bindings are needed because the services do not call one another.
+
+Set `DEEPSEEK_API_KEY` and `ANTHROPIC_API_KEY` as server-side Vercel environment variables. Do not expose provider keys through `VITE_` variables. On Vercel, Whisper's model cache defaults to writable temporary storage; fresh function instances may need to download the model again. Verify model download, cold-start, function bundle-size, and execution-time limits against your Vercel plan before relying on transcription in production.
+
 Backend code is split by responsibility:
 
 ```text
