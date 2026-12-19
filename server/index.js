@@ -143,7 +143,11 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-// ── Start ─────────────────────────────────────────────────────────────────────
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`Ruach server running on http://localhost:${PORT}`);
-});
+// Vercel imports the handler; local development keeps its standalone listener.
+export default app;
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, '127.0.0.1', () => {
+    console.log(`Ruach server running on http://localhost:${PORT}`);
+  });
+}

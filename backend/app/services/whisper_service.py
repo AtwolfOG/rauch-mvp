@@ -2,6 +2,7 @@
 
 import logging
 import os
+import tempfile
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
@@ -29,7 +30,13 @@ def get_model() -> WhisperModel:
 
         model_size = os.getenv("WHISPER_MODEL", "small")
         default_cache = Path(__file__).resolve().parents[2] / ".cache" / "whisper-faster"
-        cache_dir = Path(os.getenv("WHISPER_CACHE_DIR", str(default_cache)))
+        cache_setting = os.getenv("WHISPER_CACHE_DIR")
+        if cache_setting:
+            cache_dir = Path(cache_setting)
+        elif os.getenv("VERCEL"):
+            cache_dir = Path(tempfile.gettempdir()) / "whisper-faster"
+        else:
+            cache_dir = default_cache
         if not cache_dir.is_absolute():
             cache_dir = Path(__file__).resolve().parents[2] / cache_dir
         cache_dir.mkdir(parents=True, exist_ok=True)
